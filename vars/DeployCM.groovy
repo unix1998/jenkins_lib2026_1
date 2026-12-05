@@ -4,7 +4,7 @@ def call(body) {
     body.delegate = config
     body()
 
-node ('master') {
+node  {
    
     def workspace = env.WORKSPACE
 stage('CheckoutRepo') {
