@@ -1,0 +1,34 @@
+// vars/sampleDSL.groovy
+import java.text.SimpleDateFormat
+def call(body) {
+    def config = [:]
+    body.resolveStrategy = Closure.DELEGATE_FIRST
+    body.delegate = config
+    body()
+
+    node {
+     stage ('hardware info'){
+        echo " step1 "
+        
+        echo "################"
+        echo config.HW
+       //bash " mkdir tmp1; cd tmp1 ;  git clone -b ${config.branch}  https://devbitbucket.xingtec.on.ca/scm/jen_001/${repo}.git "
+    checkout poll: false, scm: [$class: 'GitSCM', branches: [[name: 'develop']], doGenerateSubmoduleConfigurations: false, extensions: [[$class: 'CleanBeforeCheckout']], submoduleCfg: [], userRemoteConfigs: [[credentialsId: '8950209e-7e14-483e-9994-7ef8d48b4ee1', url: 'https://devbitbucket.xingtec.on.ca/scm/seal/epremium-web.git']]]
+                                    
+      }
+     stage ('config info') {
+        echo "stage 2 "
+        echo config.P1
+        echo config.PROJECT_KEY
+      }
+     stage ('3rd stage ') {
+        echo " stage  hard code in lib , March 5 "
+        echo " stage  hard code in lib , March 5 "
+        echo " stage  hard code in lib , March 5 "
+        echo config.REPO_NAME
+        sayHello config.Name1
+            
+        echo config.Custom
+      }
+    }
+}
